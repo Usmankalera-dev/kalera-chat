@@ -15,17 +15,27 @@
       <span class="side-title">Kalera Chat</span>
       <button id="darkBtn" class="icon-btn" title="Dark mode">🌙</button>
     </div>
-    <div class="search">
+    <div class="tabs">
+      <button id="tabChats" class="tab active">Chats</button>
+      <button id="tabStatus" class="tab">Status</button>
+    </div>
+    <div class="search" id="searchBox">
       <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
       <input id="search" type="text" placeholder="Search or start new chat" autocomplete="off">
     </div>
     <div class="contacts" id="contacts"></div>
+    <div class="status-list" id="statusList" hidden></div>
   </aside>
   <main class="chat" id="chatPane">
     <div class="chat-empty" id="chatEmpty">
-      <div class="empty-icon">💬</div>
-      <h2>Kalera Chat</h2>
-      <p>Select a contact to start chatting.</p>
+      <div class="welcome-logo"><svg viewBox="0 0 24 24" width="52" height="52" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.1.66 4.05 1.8 5.65L2 22l4.5-1.75C8.1 21.3 10 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 13.6c-.22.62-1.28 1.18-1.78 1.24-.48.06-.95.28-3.16-.66-2.67-1.06-4.38-3.78-4.51-3.95-.13-.18-1.08-1.44-1.08-2.74 0-1.3.68-1.94.92-2.21.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.52.74 1.8.8 1.93.06.13.1.28.02.45-.08.18-.12.28-.24.43-.12.16-.25.35-.36.47-.12.12-.24.25-.1.5.13.24.6 1 1.3 1.62.89.8 1.64 1.04 1.87 1.16.24.12.37.1.5-.06.14-.16.57-.67.72-.9.16-.22.31-.19.53-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.16 1.2z"/></svg></div>
+      <h2>Kalera Chat Web</h2>
+      <p class="welcome-sub">Ab aap messages bhej aur receive kar sakte hain.</p>
+      <div class="welcome-steps">
+        <div class="step"><span class="step-num">1</span><span>Contact chunein</span></div>
+        <div class="step"><span class="step-num">2</span><span>Message likhein</span></div>
+        <div class="step"><span class="step-num">3</span><span>Reply ka intezar karein</span></div>
+      </div>
       <p class="empty-note">🔒 Messages are end-to-end encrypted.</p>
     </div>
     <div class="chat-view" id="chatView" hidden>
@@ -36,16 +46,48 @@
           <div class="chat-name" id="chatName"></div>
           <div class="chat-status" id="chatStatus"></div>
         </div>
+        <button id="menuBtn" class="icon-btn" title="More"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+        <div class="wp-menu" id="wpMenu" hidden>
+          <div class="wp-title">Chat wallpaper</div>
+        </div>
       </div>
       <div class="messages" id="messages"></div>
       <div class="emoji-panel" id="emojiPanel" hidden></div>
       <div class="input-bar">
-        <button id="emojiBtn" class="icon-btn">😊</button>
-        <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off">
-        <button id="sendBtn" class="send-btn" title="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+        <div class="input-row" id="inputRow">
+          <button id="emojiBtn" class="icon-btn">😊</button>
+          <button id="attachBtn" class="icon-btn" title="Attach image">📎</button>
+          <input id="imgInput" type="file" accept="image/*" hidden>
+          <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off">
+          <button id="micBtn" class="icon-btn" title="Voice message">🎤</button>
+          <button id="sendBtn" class="send-btn" title="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+        </div>
+        <div class="rec-bar" id="recBar" hidden>
+          <span class="rec-dot"></span>
+          <span class="rec-timer" id="recTimer">0:00</span>
+          <span class="rec-label">Recording...</span>
+          <button id="recCancel" class="icon-btn" title="Cancel">✕</button>
+          <button id="recSend" class="send-btn" title="Send voice message">✓</button>
+        </div>
+        <div class="mic-note" id="micNote" hidden>Microphone not available</div>
       </div>
     </div>
   </main>
+</div>
+<div class="react-picker" id="reactPicker" hidden></div>
+<div class="status-viewer" id="statusViewer" hidden>
+  <div class="sv-progress"><div class="sv-bar" id="svBar"></div></div>
+  <div class="sv-header">
+    <div class="avatar" id="svAvatar"></div>
+    <div class="sv-info">
+      <div class="sv-name" id="svName"></div>
+      <div class="sv-time" id="svTime"></div>
+    </div>
+    <button id="svClose" class="icon-btn" title="Close">✕</button>
+  </div>
+  <div class="sv-content" id="svContent"><div class="sv-text" id="svText"></div></div>
+  <button class="sv-nav sv-prev" id="svPrev" title="Previous">‹</button>
+  <button class="sv-nav sv-next" id="svNext" title="Next">›</button>
 </div>
 <script src="app.js"></script>
 </body>
