@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalera Chat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-header">
+      <div class="avatar me">UK</div>
+      <span class="side-title">Kalera Chat</span>
+      <button id="darkBtn" class="icon-btn" title="Dark mode">🌙</button>
+    </div>
+    <div class="search">
+      <input id="search" type="text" placeholder="Search or start new chat" autocomplete="off">
+    </div>
+    <div class="contacts" id="contacts"></div>
+  </aside>
+  <main class="chat" id="chatPane">
+    <div class="chat-empty" id="chatEmpty">
+      <div class="empty-icon">💬</div>
+      <h2>Kalera Chat</h2>
+      <p>Select a contact to start chatting.</p>
+    </div>
+    <div class="chat-view" id="chatView" hidden>
+      <div class="chat-header">
+        <button id="backBtn" class="back">←</button>
+        <div class="avatar" id="chatAvatar"></div>
+        <div class="chat-info">
+          <div class="chat-name" id="chatName"></div>
+          <div class="chat-status" id="chatStatus"></div>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="emoji-panel" id="emojiPanel" hidden></div>
+      <div class="input-bar">
+        <button id="emojiBtn" class="icon-btn">😊</button>
+        <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off">
+        <button id="sendBtn" class="send-btn">➤</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
