@@ -18,13 +18,17 @@
     <div class="tabs">
       <button id="tabChats" class="tab active">Chats</button>
       <button id="tabStatus" class="tab">Status</button>
+      <button id="tabCalls" class="tab">Calls</button>
     </div>
     <div class="search" id="searchBox">
       <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
       <input id="search" type="text" placeholder="Search or start new chat" autocomplete="off">
     </div>
+    <div class="starred-link" id="starredLink">⭐ Starred messages <span id="starredCount"></span></div>
     <div class="contacts" id="contacts"></div>
     <div class="status-list" id="statusList" hidden></div>
+    <div class="starred-view" id="starredView" hidden></div>
+    <div class="calls-list" id="callsList" hidden></div>
   </aside>
   <main class="chat" id="chatPane">
     <div class="chat-empty" id="chatEmpty">
@@ -46,12 +50,29 @@
           <div class="chat-name" id="chatName"></div>
           <div class="chat-status" id="chatStatus"></div>
         </div>
+        <button id="voiceCallBtn" class="icon-btn" title="Voice call">📞</button>
+        <button id="videoCallBtn" class="icon-btn" title="Video call">📹</button>
+        <button id="chatSearchBtn" class="icon-btn" title="Search in chat">🔍</button>
         <button id="menuBtn" class="icon-btn" title="More"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
         <div class="wp-menu" id="wpMenu" hidden>
           <div class="wp-title">Chat wallpaper</div>
         </div>
       </div>
+      <div class="chat-search-bar" id="chatSearchBar" hidden>
+        <input id="chatSearchInput" type="text" placeholder="Search in chat" autocomplete="off">
+        <span class="search-count" id="searchCount"></span>
+        <button id="searchUp" class="icon-btn" title="Previous">↑</button>
+        <button id="searchDown" class="icon-btn" title="Next">↓</button>
+        <button id="searchClose" class="icon-btn" title="Close">✕</button>
+      </div>
       <div class="messages" id="messages"></div>
+      <div class="reply-strip" id="replyStrip" hidden>
+        <div class="reply-content">
+          <div class="reply-name" id="replyName"></div>
+          <div class="reply-text" id="replyText"></div>
+        </div>
+        <button id="replyCancel" class="icon-btn" title="Cancel reply">✕</button>
+      </div>
       <div class="emoji-panel" id="emojiPanel" hidden></div>
       <div class="input-bar">
         <div class="input-row" id="inputRow">
@@ -71,6 +92,23 @@
         </div>
         <div class="mic-note" id="micNote" hidden>Microphone not available</div>
       </div>
+      <aside class="info-panel" id="infoPanel" hidden>
+        <div class="info-head">
+          <button id="infoClose" class="icon-btn" title="Close">✕</button>
+          <span>Chat info</span>
+        </div>
+        <div class="info-top">
+          <div class="info-avatar" id="infoAvatar"></div>
+          <div class="info-name" id="infoName"></div>
+          <div class="info-status" id="infoStatus"></div>
+        </div>
+        <div class="info-section">Media</div>
+        <div class="info-media" id="infoMedia"></div>
+        <div class="info-section">Settings</div>
+        <button id="infoMute" class="info-toggle" type="button"></button>
+        <button id="infoDisappearing" class="info-toggle" type="button"></button>
+        <button id="infoExport" class="info-export" type="button">⬇ Export chat (.txt)</button>
+      </aside>
     </div>
   </main>
 </div>
@@ -89,6 +127,29 @@
   <button class="sv-nav sv-prev" id="svPrev" title="Previous">‹</button>
   <button class="sv-nav sv-next" id="svNext" title="Next">›</button>
 </div>
+<div class="ctx-menu" id="ctxMenu" hidden></div>
+<div class="contact-menu" id="contactMenu" hidden></div>
+<div class="fwd-modal" id="fwdModal" hidden>
+  <div class="fwd-box">
+    <div class="fwd-head"><span>Forward to...</span><button id="fwdClose" class="icon-btn" type="button">✕</button></div>
+    <div class="fwd-list" id="fwdList"></div>
+  </div>
+</div>
+<div class="call-screen" id="callScreen" hidden>
+  <div class="call-video-area" id="callVideoArea" hidden>
+    <div class="call-video-label">Video call</div>
+  </div>
+  <div class="call-avatar" id="callAvatar"></div>
+  <div class="call-name" id="callName"></div>
+  <div class="call-status" id="callStatus">Ringing...</div>
+  <div class="call-timer" id="callTimer"></div>
+  <div class="call-controls">
+    <button id="callMuteBtn" class="call-btn" type="button" title="Mute">🔇</button>
+    <button id="callSpeakerBtn" class="call-btn" type="button" title="Speaker">🔊</button>
+    <button id="callEndBtn" class="call-btn end" type="button" title="End call">📞</button>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden><img id="lightboxImg" alt="Photo"></div>
 <script src="app.js"></script>
 </body>
 </html>
