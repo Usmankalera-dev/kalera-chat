@@ -1,7 +1,8 @@
 const LS_KEY = "kaleraChatData";
 const DARK_KEY = "kaleraChatDark";
 const EMOJIS = ["😀", "😂", "❤️", "👍", "😊", "🙏", "🎉", "😢", "🔥", "👏", "😍", "🤔"];
-const COLORS = ["#128c7e", "#7f39a0", "#c0392b", "#2980b9", "#d35400", "#27ae60", "#8e44ad", "#16a085"];
+const COLORS = ["linear-gradient(135deg,#00a884,#008069)", "linear-gradient(135deg,#a55eea,#8854d0)", "linear-gradient(135deg,#ff6b6b,#ee5253)", "linear-gradient(135deg,#45aaf2,#2d98da)", "linear-gradient(135deg,#fd9644,#fa8231)", "linear-gradient(135deg,#26de81,#20bf6b)", "linear-gradient(135deg,#f368e0,#e84393)", "linear-gradient(135deg,#4b7bec,#3867d6)"];
+const ONLINE = [1, 2, 3, 7];
 
 function minsAgo(m) { return Date.now() - m * 60000; }
 
@@ -112,7 +113,7 @@ function renderContacts() {
     const div = document.createElement("div");
     div.className = "contact" + (c.id === activeId ? " active" : "");
     div.innerHTML =
-      '<div class="avatar" style="background:' + COLORS[i % COLORS.length] + '">' + initials(c.name) + '</div>' +
+      '<div class="avatar-wrap"><div class="avatar" style="background:' + COLORS[i % COLORS.length] + '">' + initials(c.name) + '</div>' + (ONLINE.indexOf(c.id) !== -1 ? '<span class="online-dot"></span>' : "") + '</div>' +
       '<div class="contact-info">' +
         '<div class="contact-top"><span class="contact-name">' + c.name + '</span>' +
         '<span class="contact-time">' + (last ? fmtTime(last.t) : "") + '</span></div>' +

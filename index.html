@@ -16,6 +16,7 @@
       <button id="darkBtn" class="icon-btn" title="Dark mode">🌙</button>
     </div>
     <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
       <input id="search" type="text" placeholder="Search or start new chat" autocomplete="off">
     </div>
     <div class="contacts" id="contacts"></div>
@@ -25,11 +26,12 @@
       <div class="empty-icon">💬</div>
       <h2>Kalera Chat</h2>
       <p>Select a contact to start chatting.</p>
+      <p class="empty-note">🔒 Messages are end-to-end encrypted.</p>
     </div>
     <div class="chat-view" id="chatView" hidden>
       <div class="chat-header">
-        <button id="backBtn" class="back">←</button>
-        <div class="avatar" id="chatAvatar"></div>
+        <button id="backBtn" class="back" title="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+        <div class="avatar-wrap"><div class="avatar" id="chatAvatar"></div><span class="online-dot"></span></div>
         <div class="chat-info">
           <div class="chat-name" id="chatName"></div>
           <div class="chat-status" id="chatStatus"></div>
@@ -40,7 +42,7 @@
       <div class="input-bar">
         <button id="emojiBtn" class="icon-btn">😊</button>
         <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off">
-        <button id="sendBtn" class="send-btn">➤</button>
+        <button id="sendBtn" class="send-btn" title="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       </div>
     </div>
   </main>
