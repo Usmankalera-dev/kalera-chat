@@ -125,6 +125,9 @@ function load() {
         if (c.unread === undefined) c.unread = 0;
         c.messages = c.messages.filter(function (m) { return !m.expires || m.expires > Date.now(); });
       });
+      seed().slice().reverse().forEach(function (c) {
+        if (!data.some(function (d) { return d.id === c.id; })) data.unshift(c);
+      });
       return data;
     }
   } catch (e) { }
