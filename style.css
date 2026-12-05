@@ -364,3 +364,131 @@ body.dark .info-empty { color: #8696a0; }
   .call-name { font-size: 22px; }
   .row-menu { opacity: 1; }
 }
+
+/* ---------- Call filters ---------- */
+.call-filters { display: flex; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e9edef; align-items: center; }
+.chip { border: 1px solid #d1d7db; background: #fff; border-radius: 20px; padding: 6px 14px; font-size: 13.5px; font-weight: 600; color: #54656f; cursor: pointer; font-family: inherit; }
+.chip.active { background: #008069; border-color: #008069; color: #fff; }
+.chip.new-call { margin-left: auto; border-color: #00a884; color: #008069; }
+
+/* ---------- Generic modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 95; background: rgba(11,20,26,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: #fff; border-radius: 16px; width: min(440px, 94vw); max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11,20,26,.4); overflow: hidden; }
+.modal-box.small { width: min(360px, 92vw); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; font-size: 17px; font-weight: 600; border-bottom: 1px solid #e9edef; }
+.modal-head .icon-btn { color: #54656f; }
+.modal-body { overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.modal-body input[type="text"] { width: 100%; border: 1px solid #d1d7db; outline: none; border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: inherit; color: #111b21; }
+.modal-body input[type="text"]:focus { border-color: #00a884; box-shadow: 0 0 0 3px rgba(0,168,132,.12); }
+.primary-btn { background: #00a884; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.primary-btn:hover { background: #008f75; }
+.secondary-btn { background: #f0f2f5; color: #111b21; border: none; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.danger-btn { background: #e03131; color: #fff; border: none; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.danger-btn:hover { background: #c92a2a; }
+
+/* ---------- Settings ---------- */
+.set-profile { display: flex; gap: 16px; align-items: center; }
+.set-avatar { width: 72px; height: 72px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 26px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(11,20,26,.25); }
+.set-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.set-fields label, .set-label { font-size: 12.5px; font-weight: 700; color: #8696a0; text-transform: uppercase; letter-spacing: .4px; }
+.set-colors { display: flex; gap: 10px; }
+.color-swatch { width: 38px; height: 38px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.color-swatch.sel { border-color: #111b21; box-shadow: 0 0 0 2px #00a884; }
+.storage-bar { height: 10px; border-radius: 6px; background: #e9edef; overflow: hidden; }
+.storage-fill { height: 100%; background: linear-gradient(90deg, #00a884, #008069); border-radius: 6px; transition: width .3s; }
+.storage-text { font-size: 13px; color: #667781; }
+#deleteAllBtn { margin-top: 8px; width: 100%; }
+.modal-body .info-toggle { margin: 0; }
+
+/* ---------- New chat ---------- */
+.newchat-list { display: flex; flex-direction: column; gap: 2px; }
+.custom-row { display: flex; gap: 8px; align-items: center; }
+.custom-row input { flex: 1; }
+.custom-row .send-btn { width: 40px; height: 40px; }
+
+/* ---------- Poll ---------- */
+.poll-opt { margin-bottom: 2px; }
+.msg.poll-msg { min-width: 240px; }
+.poll-q { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+.poll-opt-row { position: relative; display: flex; width: 100%; align-items: center; gap: 8px; background: rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.08); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-family: inherit; font-size: 14px; color: inherit; overflow: hidden; text-align: left; }
+.poll-opt-row.mine { border-color: #00a884; background: rgba(0,168,132,.1); }
+.poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(0,168,132,.18); }
+.poll-opt-text { position: relative; flex: 1; z-index: 1; }
+.poll-pct { position: relative; z-index: 1; font-size: 12.5px; font-weight: 700; color: #008069; }
+.poll-total { font-size: 12px; color: #8696a0; margin-top: 2px; }
+
+/* ---------- Doc / location / contact bubbles ---------- */
+.msg.doc-msg, .msg.loc-msg, .msg.contact-msg { min-width: 230px; }
+.doc-link, .doc-card { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.doc-ico { font-size: 30px; }
+.doc-name { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.doc-size { font-size: 12.5px; color: #667781; margin-top: 2px; }
+.loc-card { display: flex; flex-direction: column; gap: 6px; }
+.loc-map { border-radius: 8px; overflow: hidden; }
+.loc-map svg { display: block; }
+.loc-place { font-size: 14px; font-weight: 600; }
+.contact-card { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 4px 0; }
+.contact-card-info { min-width: 0; }
+.contact-card-name { font-size: 15px; font-weight: 600; }
+.contact-card-sub { font-size: 12.5px; color: #667781; margin-top: 2px; }
+
+/* ---------- Attach menu ---------- */
+.input-row { position: relative; }
+.attach-menu { position: absolute; bottom: 54px; left: 0; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(11,20,26,.3); padding: 6px; z-index: 40; min-width: 180px; }
+.am-item { display: block; width: 100%; background: none; border: none; padding: 10px 12px; font-size: 14.5px; cursor: pointer; border-radius: 8px; color: #111b21; text-align: left; font-family: inherit; }
+.am-item:hover { background: #f0f2f5; }
+
+/* ---------- Deleted / edited ---------- */
+.deleted-msg { font-style: italic; color: #8696a0; font-size: 14px; }
+.edited-label { font-size: 11px; color: #8696a0; }
+.edit-input { width: 100%; border: 1px solid #00a884; outline: none; border-radius: 8px; padding: 8px 10px; font-size: 14.5px; font-family: inherit; color: inherit; background: #fff; }
+.edit-row { display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; }
+.edit-save, .edit-cancel { border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.edit-save { background: #00a884; color: #fff; }
+.edit-cancel { background: rgba(0,0,0,.08); color: inherit; }
+
+/* ---------- My status ---------- */
+.status-add { width: 26px; height: 26px; border-radius: 50%; background: #00a884; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.sv-reply { display: flex; gap: 8px; padding: 10px 16px 16px; align-items: center; }
+.sv-reply input { flex: 1; min-width: 0; border: none; outline: none; background: rgba(255,255,255,.14); border-radius: 22px; padding: 11px 16px; font-size: 14.5px; color: #fff; font-family: inherit; }
+.sv-reply input::placeholder { color: rgba(255,255,255,.6); }
+.sv-send { width: 42px; height: 42px; border-radius: 50%; border: none; background: #00a884; color: #fff; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+
+/* ---------- Confirm modal ---------- */
+.confirm-text { font-size: 15.5px; line-height: 1.5; padding: 6px 0 10px; }
+.confirm-row { display: flex; gap: 10px; justify-content: flex-end; }
+#confirmModal { z-index: 110; }
+
+/* ---------- Dark mode for new UI ---------- */
+body.dark .call-filters { background: #111b21; border-bottom-color: #222d34; }
+body.dark .chip { background: #202c33; border-color: #374045; color: #aebac1; }
+body.dark .chip.active { background: #008069; border-color: #008069; color: #fff; }
+body.dark .chip.new-call { color: #00a884; border-color: #00a884; }
+body.dark .modal-box { background: #111b21; }
+body.dark .modal-head { border-bottom-color: #222d34; }
+body.dark .modal-head .icon-btn { color: #8696a0; }
+body.dark .modal-body input[type="text"] { background: #202c33; border-color: #374045; color: #e9edef; }
+body.dark .secondary-btn { background: #202c33; color: #e9edef; }
+body.dark .set-fields label, body.dark .set-label { color: #8696a0; }
+body.dark .color-swatch.sel { border-color: #e9edef; }
+body.dark .storage-bar { background: #202c33; }
+body.dark .storage-text { color: #8696a0; }
+body.dark .attach-menu { background: #233138; }
+body.dark .am-item { color: #e9edef; }
+body.dark .am-item:hover { background: #2a3942; }
+body.dark .poll-opt-row { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+body.dark .poll-opt-row.mine { border-color: #00a884; background: rgba(0,168,132,.16); }
+body.dark .poll-bar { background: rgba(0,168,132,.3); }
+body.dark .poll-total { color: #8696a0; }
+body.dark .doc-size, body.dark .contact-card-sub { color: #8696a0; }
+body.dark .deleted-msg { color: #8696a0; }
+body.dark .edit-input { background: #202c33; color: #e9edef; border-color: #00a884; }
+body.dark .edit-cancel { background: rgba(255,255,255,.12); }
+
+/* ---------- Mobile for new UI ---------- */
+@media (max-width: 700px) {
+  .modal-box { width: 94vw; }
+  .set-avatar { width: 60px; height: 60px; font-size: 22px; }
+  .call-filters { padding: 8px 10px; }
+  .msg.poll-msg, .msg.doc-msg, .msg.loc-msg, .msg.contact-msg { min-width: 0; }
+}

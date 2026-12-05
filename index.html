@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kalera Chat</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar">
     <div class="side-header">
-      <div class="avatar me">UK</div>
+      <div class="avatar me" id="meAvatar" title="Profile & settings">UK</div>
       <span class="side-title">Kalera Chat</span>
+      <button id="newChatBtn" class="icon-btn" title="New chat">➕</button>
       <button id="darkBtn" class="icon-btn" title="Dark mode">🌙</button>
     </div>
     <div class="tabs">
@@ -25,6 +26,11 @@
       <input id="search" type="text" placeholder="Search or start new chat" autocomplete="off">
     </div>
     <div class="starred-link" id="starredLink">⭐ Starred messages <span id="starredCount"></span></div>
+    <div class="call-filters" id="callFilters" hidden>
+      <button id="filterAll" class="chip active" type="button">All</button>
+      <button id="filterMissed" class="chip" type="button">Missed</button>
+      <button id="newCallBtn" class="chip new-call" type="button">📞 New call</button>
+    </div>
     <div class="contacts" id="contacts"></div>
     <div class="status-list" id="statusList" hidden></div>
     <div class="starred-view" id="starredView" hidden></div>
@@ -77,8 +83,10 @@
       <div class="input-bar">
         <div class="input-row" id="inputRow">
           <button id="emojiBtn" class="icon-btn">😊</button>
-          <button id="attachBtn" class="icon-btn" title="Attach image">📎</button>
+          <button id="attachBtn" class="icon-btn" title="Attach">📎</button>
           <input id="imgInput" type="file" accept="image/*" hidden>
+          <input id="docInput" type="file" hidden>
+          <div class="attach-menu" id="attachMenu" hidden></div>
           <input id="msgInput" type="text" placeholder="Type a message" autocomplete="off">
           <button id="micBtn" class="icon-btn" title="Voice message">🎤</button>
           <button id="sendBtn" class="send-btn" title="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
@@ -121,9 +129,14 @@
       <div class="sv-name" id="svName"></div>
       <div class="sv-time" id="svTime"></div>
     </div>
+    <button id="svDelete" class="icon-btn" title="Delete my status" hidden>🗑️</button>
     <button id="svClose" class="icon-btn" title="Close">✕</button>
   </div>
   <div class="sv-content" id="svContent"><div class="sv-text" id="svText"></div></div>
+  <div class="sv-reply" id="svReply" hidden>
+    <input id="svReplyInput" type="text" placeholder="Reply to status..." autocomplete="off">
+    <button id="svReplySend" class="sv-send" type="button">➤</button>
+  </div>
   <button class="sv-nav sv-prev" id="svPrev" title="Previous">‹</button>
   <button class="sv-nav sv-next" id="svNext" title="Next">›</button>
 </div>
@@ -150,6 +163,89 @@
   </div>
 </div>
 <div class="lightbox" id="lightbox" hidden><img id="lightboxImg" alt="Photo"></div>
-<script src="app.js?v=2"></script>
+<div class="modal" id="myStatusModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span>Add to My Status</span><button id="myStatusClose" class="icon-btn" type="button">✕</button></div>
+    <div class="modal-body">
+      <label class="set-label">Your status text</label>
+      <input id="myStatusText" type="text" maxlength="120" placeholder="What's on your mind?" autocomplete="off">
+      <div class="set-label">Background</div>
+      <div class="set-colors" id="myStatusColors"></div>
+      <button id="myStatusShare" class="primary-btn" type="button">Share status</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span>Profile &amp; Settings</span><button id="settingsClose" class="icon-btn" type="button">✕</button></div>
+    <div class="modal-body">
+      <div class="set-profile">
+        <div class="set-avatar" id="setAvatar">UK</div>
+        <div class="set-fields">
+          <label>Name</label>
+          <input id="setName" type="text" maxlength="30" autocomplete="off">
+          <label>About</label>
+          <input id="setAbout" type="text" maxlength="80" autocomplete="off" placeholder="Available">
+        </div>
+      </div>
+      <div class="set-label">Avatar color</div>
+      <div class="set-colors" id="setColors"></div>
+      <div class="set-label">Preferences</div>
+      <button id="setNotif" class="info-toggle" type="button"></button>
+      <button id="setReceipts" class="info-toggle" type="button"></button>
+      <button id="setEnter" class="info-toggle" type="button"></button>
+      <div class="set-label">Storage usage</div>
+      <div class="storage-bar"><div class="storage-fill" id="storageFill"></div></div>
+      <div class="storage-text" id="storageText"></div>
+      <button id="deleteAllBtn" class="danger-btn" type="button">🗑️ Delete all chats</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="newChatModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span>New chat</span><button id="newChatClose" class="icon-btn" type="button">✕</button></div>
+    <div class="modal-body">
+      <div class="newchat-list" id="newChatList"></div>
+      <div class="set-label">Or create a custom contact</div>
+      <div class="custom-row">
+        <input id="customName" type="text" maxlength="30" placeholder="Type a name..." autocomplete="off">
+        <button id="customCreate" class="send-btn" type="button">✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="pollModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span>Create poll</span><button id="pollClose" class="icon-btn" type="button">✕</button></div>
+    <div class="modal-body">
+      <label class="set-label">Question</label>
+      <input id="pollQ" type="text" maxlength="100" placeholder="Ask a question..." autocomplete="off">
+      <label class="set-label">Options (fill at least 2)</label>
+      <input class="poll-opt" type="text" maxlength="50" placeholder="Option 1" autocomplete="off">
+      <input class="poll-opt" type="text" maxlength="50" placeholder="Option 2" autocomplete="off">
+      <input class="poll-opt" type="text" maxlength="50" placeholder="Option 3 (optional)" autocomplete="off">
+      <input class="poll-opt" type="text" maxlength="50" placeholder="Option 4 (optional)" autocomplete="off">
+      <button id="pollSend" class="primary-btn" type="button">Send poll</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="pickerModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span id="pickerTitle">Pick a contact</span><button id="pickerClose" class="icon-btn" type="button">✕</button></div>
+    <div class="modal-body"><div class="newchat-list" id="pickerList"></div></div>
+  </div>
+</div>
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-box small">
+    <div class="modal-body">
+      <div class="confirm-text" id="confirmText"></div>
+      <div class="confirm-row">
+        <button id="confirmNo" class="secondary-btn" type="button">Cancel</button>
+        <button id="confirmYes" class="danger-btn" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=3"></script>
 </body>
 </html>
